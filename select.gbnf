@@ -1,0 +1,2 @@
+root ::= "SELECT id,'" ("list" | "stats" | "pixel" | "ascii") "'," ("16" | "32" | "64" | "128") ",'" ("rgb" | "gray" | "invert" | "eight") "','" ("full" | "left" | "right" | "top" | "bottom") "','" ("none" | "h" | "v") "' FROM catalog WHERE " ("1" | cond (" AND " cond){0,4}) " ORDER BY " ("id" | "year" | "lum" | "r" | "g" | "b") (" ASC" | " DESC") " LIMIT " [1-5]
+cond ::= (("year" | "id") ("=" | "<" | ">" | "<=" | ">=") [0-9]{1,4}) | (("artist" | "nation" | "movement") ("=" | "!=") "'" [^'\n]{1,40} "'")

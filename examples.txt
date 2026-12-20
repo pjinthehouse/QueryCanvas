@@ -1,0 +1,20 @@
+<|im_start|>user
+Render the top half of Irises in monochrome 32 pixels wide
+Entities: id=23<|im_end|>
+<|im_start|>assistant
+SELECT id,'pixel',32,'gray','top','none' FROM catalog WHERE id=23 ORDER BY id ASC LIMIT 5<|im_end|>
+<|im_start|>user
+Which are the four darkest British works?
+Entities: nation='British'<|im_end|>
+<|im_start|>assistant
+SELECT id,'stats',64,'rgb','full','none' FROM catalog WHERE nation='British' ORDER BY lum ASC LIMIT 4<|im_end|>
+<|im_start|>user
+Mirror Irises horizontally as inverted ASCII
+Entities: id=23<|im_end|>
+<|im_start|>assistant
+SELECT id,'ascii',64,'invert','full','h' FROM catalog WHERE id=23 ORDER BY id ASC LIMIT 5<|im_end|>
+<|im_start|>user
+List Baroque art after 1610
+Entities: movement='Baroque'<|im_end|>
+<|im_start|>assistant
+SELECT id,'list',64,'rgb','full','none' FROM catalog WHERE movement='Baroque' AND year>1610 ORDER BY id ASC LIMIT 5<|im_end|>

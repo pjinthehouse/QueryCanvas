@@ -1,0 +1,743 @@
+﻿id,category,difficulty,question,action,reference_sql,author,reviewer,output_type,expected_summary,expected_rows,expected_file,sha256_json
+retrieval1,retrieval,easy,Who painted the Mona Lisa?,execute,"SELECT id, title, artist, nation, movement, year
+FROM catalog
+WHERE title = 'Mona Lisa'
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,metadata,"Mona Lisa — Leonardo da Vinci, 1503, Italian, Renaissance",1,eval/expected/retrieval1.json.gz,531de2d9df36c8267c45d657597134e4eec3911541cb57181756cfe09e82f6c7
+retrieval2,retrieval,easy,When was The Starry Night made?,execute,"SELECT id, title, artist, nation, movement, year
+FROM catalog
+WHERE title = 'The Starry Night'
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,metadata,"The Starry Night — Vincent van Gogh, 1889, Dutch, Post-Impressionism",1,eval/expected/retrieval2.json.gz,9d0ce2fda399fb06c03dd293a4215f091d5a69c433d68e20d08cc4809e588c0e
+retrieval3,retrieval,easy,Find the catalogue entry for The Milkmaid.,execute,"SELECT id, title, artist, nation, movement, year
+FROM catalog
+WHERE title = 'The Milkmaid'
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,metadata,"The Milkmaid — Johannes Vermeer, 1658, Dutch, Dutch Golden Age",1,eval/expected/retrieval3.json.gz,e2f7d4f1ae4b0539c49e64e39ef436e58a040ff02cb533e40f986cb85458d354
+retrieval4,retrieval,easy,Which works are by Michelangelo?,execute,"SELECT id, title, artist, nation, movement, year
+FROM catalog
+WHERE artist='Michelangelo'
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,metadata,"The Creation of Adam — Michelangelo, 1511, Italian, Renaissance; The Last Judgment — Michelangelo, 1541, Italian, Renaissance; Doni Tondo — Michelangelo, 1507, Italian, Renaissance; Sistine Chapel ceiling — Michelangelo, 1512, Italian, Renaissance",4,eval/expected/retrieval4.json.gz,5dbeedec136fc376a495ae22a889b4bd7cefd706b04fe2cd549c9e01b3c9d5b5
+retrieval5,retrieval,easy,Show the artist and date of The Scream.,execute,"SELECT id, title, artist, nation, movement, year
+FROM catalog
+WHERE title = 'The Scream'
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,metadata,"The Scream — Edvard Munch, 1893, Norwegian, Expressionism",1,eval/expected/retrieval5.json.gz,40639c9b7f58358a6a65b4c3c397b7878e79145b2b3e1210dba8bcfb37e4a4d8
+filter1,filter,easy,What French paintings are dated before 1880?,execute,"SELECT id, title, artist, nation, movement, year
+FROM catalog
+WHERE nation='French' AND year<1880
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,metadata,"Impression, Sunrise — Claude Monet, 1872, French, Impressionism; Woman with a Parasol – Madame Monet and Her Son — Claude Monet, 1875, French, Impressionism; The Magpie — Claude Monet, 1869, French, Impressionism; Garden at Sainte-Adresse — Claude Monet, 1867, French, Impressionism; Bal du moulin de la Galette — Pierre-Auguste Renoir, 1876, French, Impressionism",5,eval/expected/filter1.json.gz,f5bd4a4edd6bb7667561b7b1bceb30a7cbcf0f2437061411695a59ceef16c4ef
+filter2,filter,easy,Which Renaissance works are in the collection?,execute,"SELECT id, title, artist, nation, movement, year
+FROM catalog
+WHERE movement='Renaissance'
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,metadata,"Mona Lisa — Leonardo da Vinci, 1503, Italian, Renaissance; The Last Supper — Leonardo da Vinci, 1498, Italian, Renaissance; Lady with an Ermine — Leonardo da Vinci, 1490, Italian, Renaissance; Ginevra de' Benci — Leonardo da Vinci, 1475, Italian, Renaissance; La Belle Ferronnière — Leonardo da Vinci, 1495, Italian, Renaissance",5,eval/expected/filter2.json.gz,87ff9a1403ad5540c1f10224c0be6a4e6eb191a614e0985748bc7963c8ea552e
+filter3,filter,easy,List Dutch art between 1600 and 1700.,execute,"SELECT id, title, artist, nation, movement, year
+FROM catalog
+WHERE nation='Dutch' AND year BETWEEN 1600 AND 1700
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,metadata,"Girl with a Pearl Earring — Johannes Vermeer, 1665, Dutch, Dutch Golden Age; The Milkmaid — Johannes Vermeer, 1658, Dutch, Dutch Golden Age; View of Delft — Johannes Vermeer, 1661, Dutch, Dutch Golden Age; The Art of Painting — Johannes Vermeer, 1668, Dutch, Dutch Golden Age; The Astronomer — Johannes Vermeer, 1668, Dutch, Dutch Golden Age",5,eval/expected/filter3.json.gz,ac5ca26f5ecef7c27f8f3a469420d39e018dad38d10489ce331b9a6edc94e935
+filter4,filter,easy,Which Impressionist pieces came after 1875?,execute,"SELECT id, title, artist, nation, movement, year
+FROM catalog
+WHERE movement='Impressionism' AND year>1875
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,metadata,"Water Lilies — Claude Monet, 1916, French, Impressionism; Luncheon of the Boating Party — Pierre-Auguste Renoir, 1881, French, Impressionism; Bal du moulin de la Galette — Pierre-Auguste Renoir, 1876, French, Impressionism; Dance at Bougival — Pierre-Auguste Renoir, 1883, French, Impressionism; Two Sisters — Pierre-Auguste Renoir, 1881, French, Impressionism",5,eval/expected/filter4.json.gz,7ccabe0329d8d6b01787bb2d1d689f4e26a7ad6a2bd4b89ee5019cbe0ba0886a
+filter5,filter,easy,Show works by Italian artists outside the Renaissance.,execute,"SELECT id, title, artist, nation, movement, year
+FROM catalog
+WHERE nation='Italian' AND movement<>'Renaissance'
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,metadata,"The Calling of St Matthew — Caravaggio, 1600, Italian, Baroque; Bacchus — Caravaggio, 1596, Italian, Baroque; The Incredulity of Saint Thomas — Caravaggio, 1602, Italian, Baroque; The Taking of Christ — Caravaggio, 1602, Italian, Baroque",4,eval/expected/filter5.json.gz,332ca60ef74282e7a53dbc33b17e53b6a465c56ac6cff09f380cfdd35066fd0b
+ascii1,ascii,medium,Render The Night Watch as text.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Night Watch'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*2)/(2*dx*2)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) AS glyph
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,ascii,"The Night Watch (64 × 26, ascii)",1664,eval/expected/ascii1.json.gz,d1bd738368f00c1d0bb57af57639068ddaf237beb04aece812681417798fac2e
+ascii2,ascii,medium,Use 32 columns of ASCII for Mona Lisa.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'Mona Lisa'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,32) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*2)/(2*dx*2)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) AS glyph
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,ascii,"Mona Lisa (32 × 24, ascii)",768,eval/expected/ascii2.json.gz,ab3058c9865e46ac561b38291c530788bfcd128fee93496014863aafe6dc85d6
+ascii3,ascii,medium,Turn The Great Wave off Kanagawa into 64-character art.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Great Wave off Kanagawa'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*2)/(2*dx*2)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) AS glyph
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,ascii,"The Great Wave off Kanagawa (64 × 22, ascii)",1408,eval/expected/ascii3.json.gz,c83e96c6107eab00424f17fbd365f79ecea4431021a2fda2a653a716c34350f2
+ascii4,ascii,medium,Show me The Scream with 128 characters per line.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Scream'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,128) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*2)/(2*dx*2)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) AS glyph
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,ascii,"The Scream (103 × 64, ascii)",6592,eval/expected/ascii4.json.gz,5a508b2c351a239be53266936f820c8cc2cfe160a61a11fb10b2441a60de935f
+ascii5,ascii,medium,Can I see a text mosaic of The Starry Night?,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Starry Night'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*2)/(2*dx*2)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) AS glyph
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,ascii,"The Starry Night (64 × 26, ascii)",1664,eval/expected/ascii5.json.gz,2a6ee7909dd4c0a2569152e262290b451a71ec69b8779280ec11cc3a57d40b8f
+ascii6,ascii,medium,Draw Girl with a Pearl Earring with ASCII symbols.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'Girl with a Pearl Earring'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*2)/(2*dx*2)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) AS glyph
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,ascii,"Girl with a Pearl Earring (64 × 38, ascii)",2432,eval/expected/ascii6.json.gz,a9800526125ffed763f75f6350e8d1c6f0686c0cec5aa060ca3503827aff0b8a
+pixel1,pixel,medium,Pixelate The Birth of Venus to 16 across.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Birth of Venus'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,16) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Birth of Venus (16 × 10, rgb)",160,eval/expected/pixel1.json.gz,1b09a90bf62d60ad7b870e02d86caba92cdc7c14be9559f2625e47b29961fc33
+pixel2,pixel,medium,Reconstruct The School of Athens using 32 blocks per row.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The School of Athens'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,32) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The School of Athens (32 × 25, rgb)",800,eval/expected/pixel2.json.gz,09906ea95c00297888901574a926413cf29e89cb43fcbe6d0f128628fe4863b2
+pixel3,pixel,medium,Make a 64-wide pixel version of The Creation of Adam.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Creation of Adam'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Creation of Adam (64 × 29, rgb)",1856,eval/expected/pixel3.json.gz,58d64c1a8aed133ebf79f2a99ba816326af96eb1b2b42b24df0154ff52bebf7e
+pixel4,pixel,medium,Show the Mona Lisa as a 128-column pixel grid.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'Mona Lisa'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,128) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"Mona Lisa (86 × 128, rgb)",11008,eval/expected/pixel4.json.gz,5f0fd226ac58bb998288bbc80cffeb7a92d0b11235116baf6cf00f07a2da16b5
+pixel5,pixel,medium,Turn The Last Supper into a tiny 16-pixel-wide image.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Last Supper'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,16) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Last Supper (16 × 8, rgb)",128,eval/expected/pixel5.json.gz,3bc54d12e1ecf174e15ee6bf86393769ded029b0c5c30d019d8e33433ce65850
+pixel6,pixel,medium,Give me a pixelated version of The Night Watch.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Night Watch'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Night Watch (64 × 52, rgb)",3328,eval/expected/pixel6.json.gz,7b734cd0fa5f33d504f08051292e60ee34089967b94aab4c41ab535b779f1fcc
+colour1,colour,medium,Remove the colour from The Starry Night.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Starry Night'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(brightness)/count(*) AS r,
+       sum(brightness)/count(*) AS g,
+       sum(brightness)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Starry Night (64 × 51, rgb)",3264,eval/expected/colour1.json.gz,a88d83a981d2c8da281b1d80914089bd8fbabb9a7abe0b5895dd86b958bf61b5
+colour2,colour,medium,What would a photographic negative of The Scream look like?,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Scream'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       255-sum(red)/count(*) AS r,
+       255-sum(green)/count(*) AS g,
+       255-sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Scream (64 × 80, rgb)",5120,eval/expected/colour2.json.gz,0b58ee6c39c632bb085ed8c97d0b572a07ed696c846965dcb31a1d771c0a2aa3
+colour3,colour,medium,Limit Mona Lisa to eight colours.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'Mona Lisa'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       CASE WHEN sum(red)/count(*)>=128 THEN 255 ELSE 0 END AS r,
+       CASE WHEN sum(green)/count(*)>=128 THEN 255 ELSE 0 END AS g,
+       CASE WHEN sum(blue)/count(*)>=128 THEN 255 ELSE 0 END AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"Mona Lisa (64 × 95, rgb)",6080,eval/expected/colour3.json.gz,7af3a742aa21d015e05d3ddc4f0ec50266bb91c9b66f4dcc8481e43f46d798a2
+colour4,colour,medium,Show Girl with a Pearl Earring in shades of grey.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'Girl with a Pearl Earring'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(brightness)/count(*) AS r,
+       sum(brightness)/count(*) AS g,
+       sum(brightness)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"Girl with a Pearl Earring (64 × 76, rgb)",4864,eval/expected/colour4.json.gz,18035f83a6072ae416096c235fb01e12c7457d0751ceff14e46b1ce876cc4610
+colour5,colour,medium,Invert the colours of The Milkmaid.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Milkmaid'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       255-sum(red)/count(*) AS r,
+       255-sum(green)/count(*) AS g,
+       255-sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Milkmaid (64 × 72, rgb)",4608,eval/expected/colour5.json.gz,d436e2f212c4db304eb87d42cc433dad76e35454e8fe7e9740042c4408b0a707
+colour6,colour,medium,Give The School of Athens an eight-colour palette.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The School of Athens'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       CASE WHEN sum(red)/count(*)>=128 THEN 255 ELSE 0 END AS r,
+       CASE WHEN sum(green)/count(*)>=128 THEN 255 ELSE 0 END AS g,
+       CASE WHEN sum(blue)/count(*)>=128 THEN 255 ELSE 0 END AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The School of Athens (64 × 50, rgb)",3200,eval/expected/colour6.json.gz,c319fef91bfd5fe342e9f2e21262cd2ceee9a55a774c9121b6ae0c3542f47b56
+spatial1,spatial,medium,Keep just the left half of The Creation of Adam.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w/2 AS dx, h AS dy
+  FROM catalog WHERE title = 'The Creation of Adam'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Creation of Adam (64 × 58, rgb)",3712,eval/expected/spatial1.json.gz,233b774b5660b8664088f44f2c0d2b84b81dc07c6440e89986378b5b5d8ec77e
+spatial2,spatial,medium,Show the right side of The Last Supper.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         w/2 AS x0, 0 AS y0, w-w/2 AS dx, h AS dy
+  FROM catalog WHERE title = 'The Last Supper'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Last Supper (64 × 64, rgb)",4096,eval/expected/spatial2.json.gz,091e0536b32c6ecb1dd3e8b758705377dba55fb33ab167a3b06ffd9083c499f8
+spatial3,spatial,medium,Mirror The Scream left to right.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'The Scream'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, cols-1-u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Scream (64 × 80, rgb)",5120,eval/expected/spatial3.json.gz,1cf811c0905d37ced33b37bece348eec50c64aaa54236b97f44cee2a2e5a5ed4
+spatial4,spatial,medium,Flip Mona Lisa upside down.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE title = 'Mona Lisa'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, lines-1-v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"Mona Lisa (64 × 95, rgb)",6080,eval/expected/spatial4.json.gz,a24877db2450b5c0c0bc3580b85988cb468ba20bc34d96b20e98ae4e55e4fb67
+spatial5,spatial,medium,Crop The Starry Night to the upper half.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h/2 AS dy
+  FROM catalog WHERE title = 'The Starry Night'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Starry Night (64 × 26, rgb)",1664,eval/expected/spatial5.json.gz,04342fa19623013dd5b98f95b18ede01bd5ec224aa2c87348a3a1f957755d958
+spatial6,spatial,medium,Give me the bottom half of The Night Watch.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, h/2 AS y0, w AS dx, h-h/2 AS dy
+  FROM catalog WHERE title = 'The Night Watch'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Night Watch (64 × 26, rgb)",1664,eval/expected/spatial6.json.gz,7bf6567959f9d1399bc990f442415e58106066df74980cfafdcf9da4761bc88d
+analytics1,analytics,hard,Which five paintings have the lowest mean brightness?,execute,"SELECT id, title, artist, nation, movement, year, round(lum,3), round(r,3), round(g,3), round(b,3)
+FROM catalog
+WHERE 1=1
+ORDER BY lum ASC, id
+LIMIT 5",AI-generated,Automated checks only,stats,"The Potato Eaters — Vincent van Gogh, 1885, Dutch, Post-Impressionism | luminance 30.113, RGB (29.454, 32.626, 18.940); Las Meninas — Diego Velázquez, 1656, Spanish, Baroque | luminance 33.027, RGB (41.150, 31.390, 20.148); The Taking of Christ — Caravaggio, 1602, Italian, Baroque | luminance 33.482, RGB (37.001, 31.846, 32.639); The Return of the Prodigal Son — Rembrandt, 1669, Dutch, Dutch Golden Age | luminance 33.653, RGB (50.072, 29.309, 12.949); Lady with an Ermine — Leonardo da Vinci, 1490, Italian, Renaissance | luminance 34.631, RGB (40.632, 33.363, 25.756)",5,eval/expected/analytics1.json.gz,adc361be592694e82f60033178544c76d4cc9cefa7fdd5024345ca35bb393ff1
+analytics2,analytics,hard,Rank the three lightest works by Van Gogh.,execute,"SELECT id, title, artist, nation, movement, year, round(lum,3), round(r,3), round(g,3), round(b,3)
+FROM catalog
+WHERE artist='Vincent van Gogh'
+ORDER BY lum DESC, id
+LIMIT 3",AI-generated,Automated checks only,stats,"Sunflowers — Vincent van Gogh, 1888, Dutch, Post-Impressionism | luminance 164.653, RGB (186.511, 171.168, 73.778); Almond Blossoms — Vincent van Gogh, 1890, Dutch, Post-Impressionism | luminance 150.106, RGB (126.243, 161.019, 156.448); Wheatfield with Crows — Vincent van Gogh, 1890, Dutch, Post-Impressionism | luminance 135.803, RGB (139.053, 139.872, 106.312)",3,eval/expected/analytics2.json.gz,a667cbf3a3e4fed22f6093e43dd5eb0a0750935108dea72e55a8f5f948bb2898
+analytics3,analytics,hard,What are the mean RGB values for Mona Lisa?,execute,"SELECT id, title, artist, nation, movement, year, round(lum,3), round(r,3), round(g,3), round(b,3)
+FROM catalog
+WHERE title = 'Mona Lisa'
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,stats,"Mona Lisa — Leonardo da Vinci, 1503, Italian, Renaissance | luminance 74.383, RGB (86.153, 72.347, 54.005)",1,eval/expected/analytics3.json.gz,fee16af00d9a5676cac118e1f7d1f3bb921768a60f336cb23fae415f3414dc43
+analytics4,analytics,hard,Which painting is brightest?,execute,"SELECT id, title, artist, nation, movement, year, round(lum,3), round(r,3), round(g,3), round(b,3)
+FROM catalog
+WHERE 1=1
+ORDER BY lum DESC, id
+LIMIT 1",AI-generated,Automated checks only,stats,"The Great Wave off Kanagawa — Hokusai, 1831, Japanese, Ukiyo-e | luminance 190.667, RGB (190.499, 192.444, 181.925)",1,eval/expected/analytics4.json.gz,4d54405ad34469430e3aea92d490144e831d199b210eacff028b804085750e71
+analytics5,analytics,hard,Show the two darkest images by Rembrandt.,execute,"SELECT id, title, artist, nation, movement, year, round(lum,3), round(r,3), round(g,3), round(b,3)
+FROM catalog
+WHERE artist='Rembrandt'
+ORDER BY lum ASC, id
+LIMIT 2",AI-generated,Automated checks only,stats,"The Return of the Prodigal Son — Rembrandt, 1669, Dutch, Dutch Golden Age | luminance 33.653, RGB (50.072, 29.309, 12.949); The Night Watch — Rembrandt, 1642, Dutch, Dutch Golden Age | luminance 39.834, RGB (52.564, 37.966, 16.078)",2,eval/expected/analytics5.json.gz,bd47a2f00ac1f171037319366ace1561cd5c9c0b6d2ae5405c37c5e1f642faf0
+analytics6,analytics,hard,Which three artworks have the strongest average blue channel?,execute,"SELECT id, title, artist, nation, movement, year, round(lum,3), round(r,3), round(g,3), round(b,3)
+FROM catalog
+WHERE 1=1
+ORDER BY b DESC, id
+LIMIT 3",AI-generated,Automated checks only,stats,"The Great Wave off Kanagawa — Hokusai, 1831, Japanese, Ukiyo-e | luminance 190.667, RGB (190.499, 192.444, 181.925); The Magpie — Claude Monet, 1869, French, Impressionism | luminance 161.540, RGB (156.949, 163.496, 163.509); Almond Blossoms — Vincent van Gogh, 1890, Dutch, Post-Impressionism | luminance 150.106, RGB (126.243, 161.019, 156.448)",3,eval/expected/analytics6.json.gz,6964ed360367ca46daacbeff81d4f7058494236fa9d19780281d72cdbaa078d9
+joins1,joins,hard,Rank French Impressionist works by luminance.,execute,"SELECT id, title, artist, nation, movement, year, round(lum,3), round(r,3), round(g,3), round(b,3)
+FROM catalog
+WHERE nation='French' AND movement='Impressionism'
+ORDER BY lum DESC, id
+LIMIT 5",AI-generated,Automated checks only,stats,"The Magpie — Claude Monet, 1869, French, Impressionism | luminance 161.540, RGB (156.949, 163.496, 163.509); Luncheon of the Boating Party — Pierre-Auguste Renoir, 1881, French, Impressionism | luminance 128.815, RGB (140.993, 124.634, 118.425); Woman with a Parasol – Madame Monet and Her Son — Claude Monet, 1875, French, Impressionism | luminance 124.671, RGB (118.050, 128.280, 123.418); Dance at Bougival — Pierre-Auguste Renoir, 1883, French, Impressionism | luminance 120.029, RGB (120.096, 120.737, 116.176); Two Sisters — Pierre-Auguste Renoir, 1881, French, Impressionism | luminance 118.256, RGB (117.492, 119.725, 112.675)",5,eval/expected/joins1.json.gz,c7b948e877a6d85263e46f1037ed074b6972eed9e2e7dc5dc2141832ccc66a54
+joins2,joins,hard,Find the darkest Italian Renaissance picture.,execute,"SELECT id, title, artist, nation, movement, year, round(lum,3), round(r,3), round(g,3), round(b,3)
+FROM catalog
+WHERE nation='Italian' AND movement='Renaissance'
+ORDER BY lum ASC, id
+LIMIT 1",AI-generated,Automated checks only,stats,"Lady with an Ermine — Leonardo da Vinci, 1490, Italian, Renaissance | luminance 34.631, RGB (40.632, 33.363, 25.756)",1,eval/expected/joins2.json.gz,12905f5c2521e68cc5a6e03eb2004519e2a22c99f2e6ce4c320f3b11ae6bb573
+joins3,joins,hard,What is the average colour of each Dutch painting before 1700?,execute,"SELECT id, title, artist, nation, movement, year, round(lum,3), round(r,3), round(g,3), round(b,3)
+FROM catalog
+WHERE nation='Dutch' AND year<1700
+ORDER BY id
+LIMIT 5",AI-generated,Automated checks only,stats,"Girl with a Pearl Earring — Johannes Vermeer, 1665, Dutch, Dutch Golden Age | luminance 68.445, RGB (76.678, 67.399, 52.197); The Milkmaid — Johannes Vermeer, 1658, Dutch, Dutch Golden Age | luminance 85.920, RGB (90.692, 85.751, 74.288); View of Delft — Johannes Vermeer, 1661, Dutch, Dutch Golden Age | luminance 148.768, RGB (153.724, 147.992, 139.775); The Art of Painting — Johannes Vermeer, 1668, Dutch, Dutch Golden Age | luminance 69.423, RGB (78.811, 67.936, 52.462); The Astronomer — Johannes Vermeer, 1668, Dutch, Dutch Golden Age | luminance 38.048, RGB (42.147, 39.117, 21.832)",5,eval/expected/joins3.json.gz,d37d07dc10498ce0f8b6806c69abcfdc0acde1bb756bfe32f5e01a6e76519cf6
+joins4,joins,hard,Which two Impressionist paintings by Monet are brightest?,execute,"SELECT id, title, artist, nation, movement, year, round(lum,3), round(r,3), round(g,3), round(b,3)
+FROM catalog
+WHERE artist='Claude Monet' AND movement='Impressionism'
+ORDER BY lum DESC, id
+LIMIT 2",AI-generated,Automated checks only,stats,"The Magpie — Claude Monet, 1869, French, Impressionism | luminance 161.540, RGB (156.949, 163.496, 163.509); Woman with a Parasol – Madame Monet and Her Son — Claude Monet, 1875, French, Impressionism | luminance 124.671, RGB (118.050, 128.280, 123.418)",2,eval/expected/joins4.json.gz,be8cfa55cde53de15931b16eeaa7efec61188200cea9fec5c1126f5882a2bb29
+composition1,composition,hard,Mirror the left half of Mona Lisa and render at 32 pixels across.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w/2 AS dx, h AS dy
+  FROM catalog WHERE title = 'Mona Lisa'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,32) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, cols-1-u AS x, v AS y,
+       sum(red)/count(*) AS r,
+       sum(green)/count(*) AS g,
+       sum(blue)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"Mona Lisa (32 × 95, rgb)",3040,eval/expected/composition1.json.gz,3ce3c8132267eb4c3b2451ccd34d476b44fc0afc20b4706cf0d57b7cc5a173c2
+composition2,composition,hard,Turn the bottom half of The Scream into inverted ASCII.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, h/2 AS y0, w AS dx, h-h/2 AS dy
+  FROM catalog WHERE title = 'The Scream'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*2)/(2*dx*2)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       substr(' .:-=+*#%@',1+(sum(brightness)/count(*))*10/256,1) AS glyph
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,ascii,"The Scream (64 × 20, ascii)",1280,eval/expected/composition2.json.gz,16fd13519ac5e909d08e067292aded24123080239f24a38f0e8b82b009cc74d3
+composition3,composition,hard,Render the two brightest paintings by Vermeer in grayscale.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY lum DESC, id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE artist='Johannes Vermeer'
+  ORDER BY lum DESC, id LIMIT 2
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       sum(brightness)/count(*) AS r,
+       sum(brightness)/count(*) AS g,
+       sum(brightness)/count(*) AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"View of Delft (64 × 53, rgb); The Little Street (64 × 80, rgb)",8512,eval/expected/composition3.json.gz,e2fc3de9e6c681ef4f4289912321c9eb5034913b7d60335cb3342fc758ed473c
+composition4,composition,hard,Make an eight-colour 16-wide image of the right half of The Starry Night.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         w/2 AS x0, 0 AS y0, w-w/2 AS dx, h AS dy
+  FROM catalog WHERE title = 'The Starry Night'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,16) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*1)/(2*dx*1)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       CASE WHEN sum(red)/count(*)>=128 THEN 255 ELSE 0 END AS r,
+       CASE WHEN sum(green)/count(*)>=128 THEN 255 ELSE 0 END AS g,
+       CASE WHEN sum(blue)/count(*)>=128 THEN 255 ELSE 0 END AS b
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,rgb,"The Starry Night (16 × 26, rgb)",416,eval/expected/composition4.json.gz,09138113c6ee2a416020fa89bbf5b9bbe53d57bd0eabd11e7a39801afdfb30c9
+composition5,composition,hard,Flip the top half of The Creation of Adam vertically and display in 64 ASCII columns.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h/2 AS dy
+  FROM catalog WHERE title = 'The Creation of Adam'
+  ORDER BY id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,64) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*2)/(2*dx*2)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, lines-1-v AS y,
+       substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) AS glyph
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,ascii,"The Creation of Adam (64 × 7, ascii)",448,eval/expected/composition5.json.gz,6b445f0fb2e0baf9c1d958f77df64d8b3ac53a1152bbaea5ff92a9021e2bc181
+composition6,composition,hard,Show the darkest French Impressionist picture before 1900 in inverted 32-column ASCII.,execute,"WITH chosen AS (
+  SELECT id, row_number() OVER (ORDER BY lum ASC, id) AS seq,
+         0 AS x0, 0 AS y0, w AS dx, h AS dy
+  FROM catalog WHERE nation='French' AND movement='Impressionism' AND year<1900
+  ORDER BY lum ASC, id LIMIT 1
+), scaled AS (
+  SELECT *, min(dx,32) AS cols FROM chosen
+), shape AS (
+  SELECT *, max(1,(2*cols*dy+dx*2)/(2*dx*2)) AS lines FROM scaled
+), cells AS (
+  SELECT id, seq, cols, lines, (x-x0)*cols/dx AS u, (y-y0)*lines/dy AS v,
+         red, green, blue, brightness
+  FROM pixels JOIN shape USING(id)
+  WHERE x >= x0 AND x < x0+dx AND y >= y0 AND y < y0+dy
+)
+SELECT id, u AS x, v AS y,
+       substr(' .:-=+*#%@',1+(sum(brightness)/count(*))*10/256,1) AS glyph
+FROM cells
+GROUP BY seq, id, cols, lines, u, v
+ORDER BY seq, y, x",AI-generated,Automated checks only,ascii,"The Bellelli Family (32 × 13, ascii)",416,eval/expected/composition6.json.gz,974d7c49f71faeb748e70007a53c517ef6af07032983541e2ebdf57f43207978

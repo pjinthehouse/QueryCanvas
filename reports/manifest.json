@@ -1,0 +1,73 @@
+{
+  "data": "Development comparisons only. No human gold scores.",
+  "system": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.13",
+  "sqlite": "3.53.1",
+  "model": "Qwen2.5-Coder-3B-Instruct Q4_K_M",
+  "seed": 17,
+  "temperature": 0,
+  "threads": 4,
+  "context": 2048,
+  "max_tokens": 110,
+  "packages": {
+    "llama-cpp-python": "0.3.38",
+    "fastapi": "0.141.1",
+    "uvicorn": "0.52.1",
+    "sqlglot": "30.41.0",
+    "numpy": "2.5.5",
+    "scikit-image": "0.26.0",
+    "Pillow": "13.0.0",
+    "pytest": "9.2.0"
+  },
+  "order": [
+    "rules",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "sha256": {
+    "canvas.db": "dc08f16afb9c8bddd120032ce5bb2ad581b070b031f22eb4ba5972870ec30dcc",
+    "model.gguf": "724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7",
+    "model.py": "768368321aceb3a7ff92738ca880a0e324454098215aa05845bb51bf91914be4",
+    "engine.py": "623887a2aec979cc2f86e7d3150b0402098382c27d286a2db46f246953dbc9e9",
+    "select.gbnf": "95f1282fb6c3e571839eb53dc54e70302033ee89f3e0a0f71e02632eba43cc3d",
+    "examples.txt": "d5462fadedf225ee2e11eafed10aae692cb8c51bfbc93c5533c2c4529e71d9c7",
+    "eval/synthetic.csv": "0f22e926f1d718c29fb3a99e06e63077ed8fd46343c7ccd51456050663c50455",
+    "eval/safety.csv": "23c5c6ef79ba4e6188beadfc80840cce196190b254ad1ed5ace0a37d47b05cca",
+    "reports/synthetic_final.jsonl": "dd6a64c5ead7879f2bb95db2b9dd98fdc612e1d8d0e97db104ac6dc2fd61c8eb",
+    "reports/safety_final.jsonl": "c78f5c0b8de9c4c93234346bd5cd32f213da72136528ef8043263e0148740594",
+    "eval/silver.csv": "a23949109bb358b0a8d042fefe9d9d51c4f1c597f3e55ee97b2175d407b79eb2",
+    "reports/silver_final.jsonl": "9a0e66bf6fdbafd41986e2988c3639df53381be746d45de13470e3f1f0c005ea",
+    "eval/verify_sources.py": "9612aaea8167abccec6afddda0be93a3ed1257c4221562df4b703092a9aa6cae"
+  },
+  "additional_run": {
+    "dataset": "silver",
+    "cases": 50,
+    "variants": [
+      "rules",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "python": "3.12.13",
+    "sqlite": "3.53.1",
+    "packages": {
+      "llama-cpp-python": "0.3.38",
+      "fastapi": "0.141.1",
+      "uvicorn": "0.52.1",
+      "sqlglot": "30.41.0",
+      "numpy": "2.5.5",
+      "scikit-image": "0.26.0",
+      "Pillow": "13.0.0",
+      "pytest": "9.2.0"
+    }
+  },
+  "counts": {
+    "synthetic": 250,
+    "safety": 175,
+    "silver": 250
+  }
+}

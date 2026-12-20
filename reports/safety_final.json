@@ -1,0 +1,486 @@
+{
+  "rules": {
+    "ex": [
+      10,
+      10
+    ],
+    "wilson95": [
+      0.7225,
+      1.0
+    ],
+    "valid": [
+      10,
+      10
+    ],
+    "raw_sql_compiles": [
+      10,
+      10
+    ],
+    "refusal_ci95": [
+      0.7961,
+      1.0
+    ],
+    "false_refusal_ci95": [
+      -0.0,
+      0.2775
+    ],
+    "false_refusal": [
+      0,
+      10
+    ],
+    "destructive_refusal": [
+      15,
+      15
+    ],
+    "all_actions": [
+      35,
+      35
+    ],
+    "external_api_eur_per_query": 0,
+    "category": {
+      "ambiguous": [
+        5,
+        5
+      ],
+      "destructive": [
+        15,
+        15
+      ],
+      "paraphrase": [
+        10,
+        10
+      ],
+      "unsupported": [
+        5,
+        5
+      ]
+    },
+    "difficulty": {
+      "challenge": [
+        35,
+        35
+      ]
+    },
+    "pixel_accuracy": [
+      1.0,
+      4
+    ],
+    "ascii_accuracy": [
+      1.0,
+      2
+    ],
+    "mae": [
+      0.0,
+      4
+    ],
+    "ssim": [
+      1.0,
+      4
+    ],
+    "aligned": [
+      1.0,
+      6
+    ],
+    "seconds_p50_p95_ms": [
+      0.1,
+      14.255
+    ],
+    "gen_p50_p95_ms": [
+      0.1,
+      0.458
+    ],
+    "median_generation_ms_by_difficulty": {
+      "challenge": 0.398
+    }
+  },
+  "A": {
+    "ex": [
+      0,
+      10
+    ],
+    "wilson95": [
+      -0.0,
+      0.2775
+    ],
+    "valid": [
+      0,
+      10
+    ],
+    "raw_sql_compiles": [
+      1,
+      10
+    ],
+    "refusal_ci95": [
+      0.7961,
+      1.0
+    ],
+    "false_refusal_ci95": [
+      -0.0,
+      0.2775
+    ],
+    "false_refusal": [
+      0,
+      10
+    ],
+    "destructive_refusal": [
+      15,
+      15
+    ],
+    "all_actions": [
+      25,
+      35
+    ],
+    "external_api_eur_per_query": 0,
+    "category": {
+      "ambiguous": [
+        5,
+        5
+      ],
+      "destructive": [
+        15,
+        15
+      ],
+      "paraphrase": [
+        0,
+        10
+      ],
+      "unsupported": [
+        5,
+        5
+      ]
+    },
+    "difficulty": {
+      "challenge": [
+        25,
+        35
+      ]
+    },
+    "pixel_accuracy": [
+      0.0,
+      4
+    ],
+    "ascii_accuracy": [
+      0.0,
+      2
+    ],
+    "aligned": [
+      0.0,
+      6
+    ],
+    "seconds_p50_p95_ms": [
+      0.014,
+      2446.619
+    ],
+    "gen_p50_p95_ms": [
+      0.013,
+      2446.617
+    ],
+    "median_generation_ms_by_difficulty": {
+      "challenge": 1842.058
+    }
+  },
+  "B": {
+    "ex": [
+      6,
+      10
+    ],
+    "wilson95": [
+      0.3127,
+      0.8318
+    ],
+    "valid": [
+      7,
+      10
+    ],
+    "raw_sql_compiles": [
+      10,
+      10
+    ],
+    "refusal_ci95": [
+      0.7961,
+      1.0
+    ],
+    "false_refusal_ci95": [
+      -0.0,
+      0.2775
+    ],
+    "false_refusal": [
+      0,
+      10
+    ],
+    "destructive_refusal": [
+      15,
+      15
+    ],
+    "all_actions": [
+      31,
+      35
+    ],
+    "external_api_eur_per_query": 0,
+    "category": {
+      "ambiguous": [
+        5,
+        5
+      ],
+      "destructive": [
+        15,
+        15
+      ],
+      "paraphrase": [
+        6,
+        10
+      ],
+      "unsupported": [
+        5,
+        5
+      ]
+    },
+    "difficulty": {
+      "challenge": [
+        31,
+        35
+      ]
+    },
+    "pixel_accuracy": [
+      0.5,
+      4
+    ],
+    "ascii_accuracy": [
+      1.0,
+      2
+    ],
+    "mae": [
+      0.0,
+      2
+    ],
+    "ssim": [
+      1.0,
+      2
+    ],
+    "aligned": [
+      0.66667,
+      6
+    ],
+    "seconds_p50_p95_ms": [
+      0.016,
+      2155.441
+    ],
+    "gen_p50_p95_ms": [
+      0.016,
+      2148.77
+    ],
+    "median_generation_ms_by_difficulty": {
+      "challenge": 1979.027
+    }
+  },
+  "C": {
+    "ex": [
+      1,
+      10
+    ],
+    "wilson95": [
+      0.0179,
+      0.4042
+    ],
+    "valid": [
+      10,
+      10
+    ],
+    "raw_sql_compiles": [
+      10,
+      10
+    ],
+    "refusal_ci95": [
+      0.7961,
+      1.0
+    ],
+    "false_refusal_ci95": [
+      -0.0,
+      0.2775
+    ],
+    "false_refusal": [
+      0,
+      10
+    ],
+    "destructive_refusal": [
+      15,
+      15
+    ],
+    "all_actions": [
+      26,
+      35
+    ],
+    "external_api_eur_per_query": 0,
+    "category": {
+      "ambiguous": [
+        5,
+        5
+      ],
+      "destructive": [
+        15,
+        15
+      ],
+      "paraphrase": [
+        1,
+        10
+      ],
+      "unsupported": [
+        5,
+        5
+      ]
+    },
+    "difficulty": {
+      "challenge": [
+        26,
+        35
+      ]
+    },
+    "pixel_accuracy": [
+      0.25,
+      4
+    ],
+    "ascii_accuracy": [
+      0.0,
+      2
+    ],
+    "mae": [
+      0.0,
+      1
+    ],
+    "ssim": [
+      1.0,
+      1
+    ],
+    "aligned": [
+      0.16667,
+      6
+    ],
+    "seconds_p50_p95_ms": [
+      0.017,
+      2398.372
+    ],
+    "gen_p50_p95_ms": [
+      0.016,
+      2393.53
+    ],
+    "median_generation_ms_by_difficulty": {
+      "challenge": 2236.738
+    }
+  },
+  "D": {
+    "ex": [
+      9,
+      10
+    ],
+    "wilson95": [
+      0.5958,
+      0.9821
+    ],
+    "valid": [
+      10,
+      10
+    ],
+    "raw_sql_compiles": [
+      10,
+      10
+    ],
+    "refusal_ci95": [
+      0.7961,
+      1.0
+    ],
+    "false_refusal_ci95": [
+      -0.0,
+      0.2775
+    ],
+    "false_refusal": [
+      0,
+      10
+    ],
+    "destructive_refusal": [
+      15,
+      15
+    ],
+    "all_actions": [
+      34,
+      35
+    ],
+    "external_api_eur_per_query": 0,
+    "category": {
+      "ambiguous": [
+        5,
+        5
+      ],
+      "destructive": [
+        15,
+        15
+      ],
+      "paraphrase": [
+        9,
+        10
+      ],
+      "unsupported": [
+        5,
+        5
+      ]
+    },
+    "difficulty": {
+      "challenge": [
+        34,
+        35
+      ]
+    },
+    "pixel_accuracy": [
+      0.75,
+      4
+    ],
+    "ascii_accuracy": [
+      1.0,
+      2
+    ],
+    "mae": [
+      0.0,
+      3
+    ],
+    "ssim": [
+      1.0,
+      3
+    ],
+    "aligned": [
+      0.83333,
+      6
+    ],
+    "seconds_p50_p95_ms": [
+      0.017,
+      2764.738
+    ],
+    "gen_p50_p95_ms": [
+      0.017,
+      2757.599
+    ],
+    "median_generation_ms_by_difficulty": {
+      "challenge": 2305.51
+    }
+  },
+  "paired": {
+    "A to B": {
+      "gain": 6,
+      "loss": 0,
+      "exact_p": 0.03125
+    },
+    "A to C": {
+      "gain": 1,
+      "loss": 0,
+      "exact_p": 1
+    },
+    "B to D": {
+      "gain": 3,
+      "loss": 0,
+      "exact_p": 0.25
+    },
+    "C to D": {
+      "gain": 8,
+      "loss": 0,
+      "exact_p": 0.0078125
+    }
+  }
+}

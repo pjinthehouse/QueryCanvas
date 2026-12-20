@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.gguf*
+*.db
+*.tmp
+.DS_Store
+.env
+.git
+
+node_modules/
+.runtime/

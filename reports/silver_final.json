@@ -1,0 +1,621 @@
+{
+  "rules": {
+    "ex": [
+      46,
+      50
+    ],
+    "wilson95": [
+      0.8116,
+      0.9685
+    ],
+    "valid": [
+      50,
+      50
+    ],
+    "raw_sql_compiles": [
+      50,
+      50
+    ],
+    "refusal_ci95": null,
+    "false_refusal_ci95": [
+      0.0,
+      0.0714
+    ],
+    "false_refusal": [
+      0,
+      50
+    ],
+    "destructive_refusal": [
+      0,
+      0
+    ],
+    "all_actions": [
+      46,
+      50
+    ],
+    "external_api_eur_per_query": 0,
+    "category": {
+      "analytics": [
+        6,
+        6
+      ],
+      "ascii": [
+        4,
+        6
+      ],
+      "colour": [
+        6,
+        6
+      ],
+      "composition": [
+        6,
+        6
+      ],
+      "filter": [
+        5,
+        5
+      ],
+      "joins": [
+        3,
+        4
+      ],
+      "pixel": [
+        6,
+        6
+      ],
+      "retrieval": [
+        5,
+        5
+      ],
+      "spatial": [
+        5,
+        6
+      ]
+    },
+    "difficulty": {
+      "easy": [
+        10,
+        10
+      ],
+      "hard": [
+        15,
+        16
+      ],
+      "medium": [
+        21,
+        24
+      ]
+    },
+    "pixel_accuracy": [
+      0.95238,
+      21
+    ],
+    "ascii_accuracy": [
+      0.77778,
+      9
+    ],
+    "mae": [
+      0.0,
+      20
+    ],
+    "ssim": [
+      1.0,
+      20
+    ],
+    "aligned": [
+      0.9,
+      30
+    ],
+    "seconds_p50_p95_ms": [
+      7.914,
+      21.164
+    ],
+    "gen_p50_p95_ms": [
+      0.377,
+      0.457
+    ],
+    "median_generation_ms_by_difficulty": {
+      "easy": 0.345,
+      "hard": 0.387,
+      "medium": 0.379
+    }
+  },
+  "A": {
+    "ex": [
+      0,
+      50
+    ],
+    "wilson95": [
+      0.0,
+      0.0714
+    ],
+    "valid": [
+      0,
+      50
+    ],
+    "raw_sql_compiles": [
+      14,
+      50
+    ],
+    "refusal_ci95": null,
+    "false_refusal_ci95": [
+      0.0,
+      0.0714
+    ],
+    "false_refusal": [
+      0,
+      50
+    ],
+    "destructive_refusal": [
+      0,
+      0
+    ],
+    "all_actions": [
+      0,
+      50
+    ],
+    "external_api_eur_per_query": 0,
+    "category": {
+      "analytics": [
+        0,
+        6
+      ],
+      "ascii": [
+        0,
+        6
+      ],
+      "colour": [
+        0,
+        6
+      ],
+      "composition": [
+        0,
+        6
+      ],
+      "filter": [
+        0,
+        5
+      ],
+      "joins": [
+        0,
+        4
+      ],
+      "pixel": [
+        0,
+        6
+      ],
+      "retrieval": [
+        0,
+        5
+      ],
+      "spatial": [
+        0,
+        6
+      ]
+    },
+    "difficulty": {
+      "easy": [
+        0,
+        10
+      ],
+      "hard": [
+        0,
+        16
+      ],
+      "medium": [
+        0,
+        24
+      ]
+    },
+    "pixel_accuracy": [
+      0.0,
+      21
+    ],
+    "ascii_accuracy": [
+      0.0,
+      9
+    ],
+    "aligned": [
+      0.0,
+      30
+    ],
+    "seconds_p50_p95_ms": [
+      1956.354,
+      2872.686
+    ],
+    "gen_p50_p95_ms": [
+      1956.351,
+      2872.684
+    ],
+    "median_generation_ms_by_difficulty": {
+      "easy": 1847.83,
+      "hard": 2099.481,
+      "medium": 1918.751
+    }
+  },
+  "B": {
+    "ex": [
+      27,
+      50
+    ],
+    "wilson95": [
+      0.404,
+      0.6703
+    ],
+    "valid": [
+      37,
+      50
+    ],
+    "raw_sql_compiles": [
+      50,
+      50
+    ],
+    "refusal_ci95": null,
+    "false_refusal_ci95": [
+      0.0,
+      0.0714
+    ],
+    "false_refusal": [
+      0,
+      50
+    ],
+    "destructive_refusal": [
+      0,
+      0
+    ],
+    "all_actions": [
+      27,
+      50
+    ],
+    "external_api_eur_per_query": 0,
+    "category": {
+      "analytics": [
+        3,
+        6
+      ],
+      "ascii": [
+        5,
+        6
+      ],
+      "colour": [
+        3,
+        6
+      ],
+      "composition": [
+        2,
+        6
+      ],
+      "filter": [
+        4,
+        5
+      ],
+      "joins": [
+        2,
+        4
+      ],
+      "pixel": [
+        2,
+        6
+      ],
+      "retrieval": [
+        3,
+        5
+      ],
+      "spatial": [
+        3,
+        6
+      ]
+    },
+    "difficulty": {
+      "easy": [
+        7,
+        10
+      ],
+      "hard": [
+        7,
+        16
+      ],
+      "medium": [
+        13,
+        24
+      ]
+    },
+    "pixel_accuracy": [
+      0.42857,
+      21
+    ],
+    "ascii_accuracy": [
+      0.66667,
+      9
+    ],
+    "mae": [
+      7.97338,
+      12
+    ],
+    "ssim": [
+      0.85583,
+      12
+    ],
+    "aligned": [
+      0.6,
+      30
+    ],
+    "seconds_p50_p95_ms": [
+      1931.493,
+      3015.79
+    ],
+    "gen_p50_p95_ms": [
+      1926.882,
+      2999.337
+    ],
+    "median_generation_ms_by_difficulty": {
+      "easy": 2033.354,
+      "hard": 1990.952,
+      "medium": 1848.99
+    }
+  },
+  "C": {
+    "ex": [
+      9,
+      50
+    ],
+    "wilson95": [
+      0.0977,
+      0.308
+    ],
+    "valid": [
+      50,
+      50
+    ],
+    "raw_sql_compiles": [
+      50,
+      50
+    ],
+    "refusal_ci95": null,
+    "false_refusal_ci95": [
+      0.0,
+      0.0714
+    ],
+    "false_refusal": [
+      0,
+      50
+    ],
+    "destructive_refusal": [
+      0,
+      0
+    ],
+    "all_actions": [
+      9,
+      50
+    ],
+    "external_api_eur_per_query": 0,
+    "category": {
+      "analytics": [
+        2,
+        6
+      ],
+      "ascii": [
+        1,
+        6
+      ],
+      "colour": [
+        0,
+        6
+      ],
+      "composition": [
+        1,
+        6
+      ],
+      "filter": [
+        0,
+        5
+      ],
+      "joins": [
+        2,
+        4
+      ],
+      "pixel": [
+        2,
+        6
+      ],
+      "retrieval": [
+        1,
+        5
+      ],
+      "spatial": [
+        0,
+        6
+      ]
+    },
+    "difficulty": {
+      "easy": [
+        1,
+        10
+      ],
+      "hard": [
+        5,
+        16
+      ],
+      "medium": [
+        3,
+        24
+      ]
+    },
+    "pixel_accuracy": [
+      0.14286,
+      21
+    ],
+    "ascii_accuracy": [
+      0.11111,
+      9
+    ],
+    "mae": [
+      0.0,
+      3
+    ],
+    "ssim": [
+      1.0,
+      3
+    ],
+    "aligned": [
+      0.13333,
+      30
+    ],
+    "seconds_p50_p95_ms": [
+      2423.634,
+      3571.205
+    ],
+    "gen_p50_p95_ms": [
+      2422.612,
+      3570.03
+    ],
+    "median_generation_ms_by_difficulty": {
+      "easy": 2734.429,
+      "hard": 2705.384,
+      "medium": 2247.777
+    }
+  },
+  "D": {
+    "ex": [
+      33,
+      50
+    ],
+    "wilson95": [
+      0.5215,
+      0.7756
+    ],
+    "valid": [
+      50,
+      50
+    ],
+    "raw_sql_compiles": [
+      50,
+      50
+    ],
+    "refusal_ci95": null,
+    "false_refusal_ci95": [
+      0.0,
+      0.0714
+    ],
+    "false_refusal": [
+      0,
+      50
+    ],
+    "destructive_refusal": [
+      0,
+      0
+    ],
+    "all_actions": [
+      33,
+      50
+    ],
+    "external_api_eur_per_query": 0,
+    "category": {
+      "analytics": [
+        4,
+        6
+      ],
+      "ascii": [
+        5,
+        6
+      ],
+      "colour": [
+        3,
+        6
+      ],
+      "composition": [
+        2,
+        6
+      ],
+      "filter": [
+        5,
+        5
+      ],
+      "joins": [
+        3,
+        4
+      ],
+      "pixel": [
+        3,
+        6
+      ],
+      "retrieval": [
+        4,
+        5
+      ],
+      "spatial": [
+        4,
+        6
+      ]
+    },
+    "difficulty": {
+      "easy": [
+        9,
+        10
+      ],
+      "hard": [
+        9,
+        16
+      ],
+      "medium": [
+        15,
+        24
+      ]
+    },
+    "pixel_accuracy": [
+      0.52381,
+      21
+    ],
+    "ascii_accuracy": [
+      0.66667,
+      9
+    ],
+    "mae": [
+      7.15839,
+      15
+    ],
+    "ssim": [
+      0.88353,
+      15
+    ],
+    "aligned": [
+      0.7,
+      30
+    ],
+    "seconds_p50_p95_ms": [
+      2424.99,
+      3390.531
+    ],
+    "gen_p50_p95_ms": [
+      2415.052,
+      3389.43
+    ],
+    "median_generation_ms_by_difficulty": {
+      "easy": 2566.31,
+      "hard": 2618.235,
+      "medium": 2308.295
+    }
+  },
+  "paired": {
+    "A to B": {
+      "gain": 27,
+      "loss": 0,
+      "exact_p": 1.4901161193847656e-08
+    },
+    "A to C": {
+      "gain": 9,
+      "loss": 0,
+      "exact_p": 0.00390625
+    },
+    "B to D": {
+      "gain": 6,
+      "loss": 0,
+      "exact_p": 0.03125
+    },
+    "C to D": {
+      "gain": 26,
+      "loss": 2,
+      "exact_p": 3.032386302947998e-06
+    }
+  }
+}

@@ -1,0 +1,50 @@
+Who painted The Night Café?
+List Japanese artworks
+Display The Great Wave off Kanagawa as 32 column ASCII
+Show The Milkmaid as 16 pixel art
+Show Café Terrace at Night in grayscale
+Mirror The Last Supper horizontally in pixel art
+Find the two brightest paintings
+Show the three darkest paintings by Van Gogh
+Display the right half of The Birth of Venus as inverted 32 column ASCII
+Show the top half of The Night Watch in 64 pixel art
+Show French paintings before 1850
+Get average RGB for The Potato Eaters
+Find Las Meninas
+When was The Sea of Ice painted?
+Show me Sunflowers
+Who made The Kiss?
+List Spanish paintings
+Find paintings by Hokusai
+List paintings after 1890
+Turn Sunflowers into ASCII
+Render The Night Café as 32 column text art
+Show The Kiss in 128 character ASCII
+Make The Magpie in ASCII
+Display The Gleaners as ASCII at 64 columns
+Show The Red Vineyard in 64 pixels
+Make The Sick Child into 32 pixel art
+Show 128 pixel art of The Sea of Ice
+Reconstruct The Fighting Temeraire in 16 pixels
+Display The Starry Night as 32 pixel art
+Invert The Geographer
+Make The Magpie monochrome
+Show The Gleaners in eight colours
+Display a negative of The Railway
+Convert The Sea of Ice to grayscale
+Show the right half of The Astronomer
+Show the left half of The Card Players
+Mirror The Kiss vertically
+Show the bottom half of The Starry Night
+Find the darkest artwork
+Rank the four brightest artworks
+Show the average RGB of Sunflowers
+Find the three darkest paintings
+Which are the two brightest Japanese paintings?
+Show the darkest work by Vermeer
+Rank the two brightest Spanish paintings
+Render the left half of The Gleaners as 32 column ASCII
+Invert The Kiss in 16 pixel art
+Flip The Railway vertically in 32 pixel art
+Display the bottom half of Sunflowers in grayscale
+Mirror the right half of The Sea of Ice horizontally in 32 pixel art

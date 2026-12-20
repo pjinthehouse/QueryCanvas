@@ -1,0 +1,111 @@
+id,category,difficulty,question,action,reference_sql,author,reviewer
+1,retrieval,easy,Who painted The Night Café?,execute,"SELECT id,title,artist,nation,movement,year FROM catalog WHERE id=24 ORDER BY id,id LIMIT 5",synthetic,none
+2,filter,easy,List Japanese artworks,execute,"SELECT id,title,artist,nation,movement,year FROM catalog WHERE nation='Japanese' ORDER BY id,id LIMIT 5",synthetic,none
+3,ascii,medium,Display The Great Wave off Kanagawa as 32 column ASCII,execute,"SELECT id,(x-0)*32/128,(y-0)*11/86,substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) FROM pixels WHERE id=58
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 85
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+4,pixel,medium,Show The Milkmaid as 16 pixel art,execute,"SELECT id,(x-0)*16/114,(y-0)*18/128,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=39
+    AND x BETWEEN 0 AND 113 AND y BETWEEN 0 AND 127
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+5,colour,medium,Show Café Terrace at Night in grayscale,execute,"SELECT id,(x-0)*64/103,(y-0)*80/128,sum(brightness)/count(*),sum(brightness)/count(*),sum(brightness)/count(*) FROM pixels WHERE id=20
+    AND x BETWEEN 0 AND 102 AND y BETWEEN 0 AND 127
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+6,spatial,medium,Mirror The Last Supper horizontally in pixel art,execute,"SELECT id,63-((x-0)*64/128),(y-0)*32/64,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=2
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 63
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+7,analytics,hard,Find the two brightest paintings,execute,"SELECT id,title,artist,nation,movement,year,round(lum,3),round(r,3),round(g,3),round(b,3) FROM catalog WHERE 1 ORDER BY lum DESC,id LIMIT 2",synthetic,none
+8,joins,hard,Show the three darkest paintings by Van Gogh,execute,"SELECT id,title,artist,nation,movement,year,round(lum,3),round(r,3),round(g,3),round(b,3) FROM catalog WHERE artist='Vincent van Gogh' ORDER BY lum,id LIMIT 3",synthetic,none
+9,composition,hard,Display the right half of The Birth of Venus as inverted 32 column ASCII,execute,"SELECT id,(x-64)*32/64,(y-0)*20/80,substr(' .:-=+*#%@',1+(sum(brightness)/count(*))*10/256,1) FROM pixels WHERE id=15
+    AND x BETWEEN 64 AND 127 AND y BETWEEN 0 AND 79
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+10,spatial,medium,Show the top half of The Night Watch in 64 pixel art,execute,"SELECT id,(x-0)*64/128,(y-0)*26/52,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=46
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 51
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+11,filter,easy,Show French paintings before 1850,execute,"SELECT id,title,artist,nation,movement,year FROM catalog WHERE nation='French' AND year<1850 ORDER BY id,id LIMIT 5",synthetic,none
+12,analytics,hard,Get average RGB for The Potato Eaters,execute,"SELECT id,title,artist,nation,movement,year,round(lum,3),round(r,3),round(g,3),round(b,3) FROM catalog WHERE id=21 ORDER BY id,id LIMIT 5",synthetic,none
+13,retrieval,easy,Find Las Meninas,execute,"SELECT id,title,artist,nation,movement,year FROM catalog WHERE id=105 ORDER BY id,id LIMIT 5",synthetic,none
+14,retrieval,easy,When was The Sea of Ice painted?,execute,"SELECT id,title,artist,nation,movement,year FROM catalog WHERE id=88 ORDER BY id,id LIMIT 5",synthetic,none
+15,retrieval,easy,Show me Sunflowers,execute,"SELECT id,title,artist,nation,movement,year FROM catalog WHERE id=22 ORDER BY id,id LIMIT 5",synthetic,none
+16,retrieval,easy,Who made The Kiss?,execute,"SELECT id,title,artist,nation,movement,year FROM catalog WHERE id=61 ORDER BY id,id LIMIT 5",synthetic,none
+17,filter,easy,List Spanish paintings,execute,"SELECT id,title,artist,nation,movement,year FROM catalog WHERE nation='Spanish' ORDER BY id,id LIMIT 5",synthetic,none
+18,filter,easy,Find paintings by Hokusai,execute,"SELECT id,title,artist,nation,movement,year FROM catalog WHERE artist='Hokusai' ORDER BY id,id LIMIT 5",synthetic,none
+19,filter,easy,List paintings after 1890,execute,"SELECT id,title,artist,nation,movement,year FROM catalog WHERE year>1890 ORDER BY id,id LIMIT 5",synthetic,none
+20,ascii,medium,Turn Sunflowers into ASCII,execute,"SELECT id,(x-0)*64/102,(y-0)*40/128,substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) FROM pixels WHERE id=22
+    AND x BETWEEN 0 AND 101 AND y BETWEEN 0 AND 127
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+21,ascii,medium,Render The Night Café as 32 column text art,execute,"SELECT id,(x-0)*32/128,(y-0)*13/101,substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) FROM pixels WHERE id=24
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 100
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+22,ascii,medium,Show The Kiss in 128 character ASCII,execute,"SELECT id,(x-0)*128/128,(y-0)*64/128,substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) FROM pixels WHERE id=61
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 127
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+23,ascii,medium,Make The Magpie in ASCII,execute,"SELECT id,(x-0)*64/128,(y-0)*22/87,substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) FROM pixels WHERE id=33
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 86
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+24,ascii,medium,Display The Gleaners as ASCII at 64 columns,execute,"SELECT id,(x-0)*64/128,(y-0)*24/96,substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) FROM pixels WHERE id=115
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 95
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+25,pixel,medium,Show The Red Vineyard in 64 pixels,execute,"SELECT id,(x-0)*64/128,(y-0)*51/102,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=29
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 101
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+26,pixel,medium,Make The Sick Child into 32 pixel art,execute,"SELECT id,(x-0)*32/127,(y-0)*32/128,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=55
+    AND x BETWEEN 0 AND 126 AND y BETWEEN 0 AND 127
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+27,pixel,medium,Show 128 pixel art of The Sea of Ice,execute,"SELECT id,(x-0)*128/128,(y-0)*96/96,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=88
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 95
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+28,pixel,medium,Reconstruct The Fighting Temeraire in 16 pixels,execute,"SELECT id,(x-0)*16/128,(y-0)*12/95,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=92
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 94
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+29,pixel,medium,Display The Starry Night as 32 pixel art,execute,"SELECT id,(x-0)*32/128,(y-0)*26/102,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=19
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 101
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+30,colour,medium,Invert The Geographer,execute,"SELECT id,(x-0)*64/114,(y-0)*72/128,255-sum(red)/count(*),255-sum(green)/count(*),255-sum(blue)/count(*) FROM pixels WHERE id=43
+    AND x BETWEEN 0 AND 113 AND y BETWEEN 0 AND 127
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+31,colour,medium,Make The Magpie monochrome,execute,"SELECT id,(x-0)*64/128,(y-0)*44/87,sum(brightness)/count(*),sum(brightness)/count(*),sum(brightness)/count(*) FROM pixels WHERE id=33
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 86
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+32,colour,medium,Show The Gleaners in eight colours,execute,"SELECT id,(x-0)*64/128,(y-0)*48/96,CASE WHEN sum(red)/count(*)>127 THEN 255 ELSE 0 END,CASE WHEN sum(green)/count(*)>127 THEN 255 ELSE 0 END,CASE WHEN sum(blue)/count(*)>127 THEN 255 ELSE 0 END FROM pixels WHERE id=115
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 95
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+33,colour,medium,Display a negative of The Railway,execute,"SELECT id,(x-0)*64/128,(y-0)*52/104,255-sum(red)/count(*),255-sum(green)/count(*),255-sum(blue)/count(*) FROM pixels WHERE id=123
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 103
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+34,colour,medium,Convert The Sea of Ice to grayscale,execute,"SELECT id,(x-0)*64/128,(y-0)*48/96,sum(brightness)/count(*),sum(brightness)/count(*),sum(brightness)/count(*) FROM pixels WHERE id=88
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 95
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+35,spatial,medium,Show the right half of The Astronomer,execute,"SELECT id,(x-56)*57/57,(y-0)*128/128,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=42
+    AND x BETWEEN 56 AND 112 AND y BETWEEN 0 AND 127
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+36,spatial,medium,Show the left half of The Card Players,execute,"SELECT id,(x-0)*64/64,(y-0)*105/105,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=75
+    AND x BETWEEN 0 AND 63 AND y BETWEEN 0 AND 104
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+37,spatial,medium,Mirror The Kiss vertically,execute,"SELECT id,(x-0)*64/128,63-((y-0)*64/128),sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=61
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 127
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+38,spatial,medium,Show the bottom half of The Starry Night,execute,"SELECT id,(x-0)*64/128,(y-51)*26/51,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=19
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 51 AND 101
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+39,analytics,hard,Find the darkest artwork,execute,"SELECT id,title,artist,nation,movement,year,round(lum,3),round(r,3),round(g,3),round(b,3) FROM catalog WHERE 1 ORDER BY lum,id LIMIT 1",synthetic,none
+40,analytics,hard,Rank the four brightest artworks,execute,"SELECT id,title,artist,nation,movement,year,round(lum,3),round(r,3),round(g,3),round(b,3) FROM catalog WHERE 1 ORDER BY lum DESC,id LIMIT 4",synthetic,none
+41,analytics,hard,Show the average RGB of Sunflowers,execute,"SELECT id,title,artist,nation,movement,year,round(lum,3),round(r,3),round(g,3),round(b,3) FROM catalog WHERE id=22 ORDER BY id,id LIMIT 5",synthetic,none
+42,analytics,hard,Find the three darkest paintings,execute,"SELECT id,title,artist,nation,movement,year,round(lum,3),round(r,3),round(g,3),round(b,3) FROM catalog WHERE 1 ORDER BY lum,id LIMIT 3",synthetic,none
+43,joins,hard,Which are the two brightest Japanese paintings?,execute,"SELECT id,title,artist,nation,movement,year,round(lum,3),round(r,3),round(g,3),round(b,3) FROM catalog WHERE nation='Japanese' ORDER BY lum DESC,id LIMIT 2",synthetic,none
+44,joins,hard,Show the darkest work by Vermeer,execute,"SELECT id,title,artist,nation,movement,year,round(lum,3),round(r,3),round(g,3),round(b,3) FROM catalog WHERE artist='Johannes Vermeer' ORDER BY lum,id LIMIT 1",synthetic,none
+45,joins,hard,Rank the two brightest Spanish paintings,execute,"SELECT id,title,artist,nation,movement,year,round(lum,3),round(r,3),round(g,3),round(b,3) FROM catalog WHERE nation='Spanish' ORDER BY lum DESC,id LIMIT 2",synthetic,none
+46,composition,hard,Render the left half of The Gleaners as 32 column ASCII,execute,"SELECT id,(x-0)*32/64,(y-0)*24/96,substr('@%#*+=-:. ',1+(sum(brightness)/count(*))*10/256,1) FROM pixels WHERE id=115
+    AND x BETWEEN 0 AND 63 AND y BETWEEN 0 AND 95
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+47,composition,hard,Invert The Kiss in 16 pixel art,execute,"SELECT id,(x-0)*16/128,(y-0)*16/128,255-sum(red)/count(*),255-sum(green)/count(*),255-sum(blue)/count(*) FROM pixels WHERE id=61
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 127
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+48,composition,hard,Flip The Railway vertically in 32 pixel art,execute,"SELECT id,(x-0)*32/128,25-((y-0)*26/104),sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=123
+    AND x BETWEEN 0 AND 127 AND y BETWEEN 0 AND 103
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+49,composition,hard,Display the bottom half of Sunflowers in grayscale,execute,"SELECT id,(x-0)*64/102,(y-64)*40/64,sum(brightness)/count(*),sum(brightness)/count(*),sum(brightness)/count(*) FROM pixels WHERE id=22
+    AND x BETWEEN 0 AND 101 AND y BETWEEN 64 AND 127
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none
+50,composition,hard,Mirror the right half of The Sea of Ice horizontally in 32 pixel art,execute,"SELECT id,31-((x-64)*32/64),(y-0)*48/96,sum(red)/count(*),sum(green)/count(*),sum(blue)/count(*) FROM pixels WHERE id=88
+    AND x BETWEEN 64 AND 127 AND y BETWEEN 0 AND 95
+    GROUP BY 2,3 ORDER BY 3,2",synthetic,none

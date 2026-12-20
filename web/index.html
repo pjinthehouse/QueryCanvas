@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryCanvas · Art explorer</title><link rel="stylesheet" href="/web/style.css"></head>
+<body><header><div class="brand"><span>◩</span> QueryCanvas</div><nav><button id="browse">Collection</button> <a href="/docs">API docs</a></nav></header>
+<main>
+<section class="hero"><div><small>THE DIGITAL PRINT ROOM</small>
+<h1>Art, in your<br>own words<span>.</span></h1>
+<p>Explore 100 works of art. Describe a crop, a palette or a view. Inspect the SQL before it runs.</p></div>
+<figure><div class="collage"><img src="/images/19.png" alt="The Starry Night"><img src="/images/38.png" alt="Girl with a Pearl Earring"><img src="/images/58.png" alt="The Great Wave off Kanagawa"></div>
+<figcaption>Van Gogh &nbsp; / &nbsp; Vermeer &nbsp; / &nbsp; Hokusai</figcaption></figure></section>
+<form id="ask"><div class="line"><label for="q">Your request</label><select aria-label="Generator" id="variant"><option value="rules">Quick mode · offline</option></select></div>
+<textarea id="q" maxlength="400" required aria-label="Your request">Show The Starry Night in 32 pixel art</textarea>
+<div class="line actions"><div id="examples"></div><button class="primary" id="submit">Preview SQL →</button></div></form>
+<p id="notice" role="status"></p>
+<section id="review" hidden><div class="line"><h2>SQL preview</h2><small id="time"></small></div>
+<details><summary>Model or parser output</summary><pre id="plan"></pre></details>
+<pre id="sql"></pre><div class="line"><button id="cancel">Cancel</button><button id="run" class="primary">Approve &amp; run →</button></div></section>
+<section id="results" hidden><div class="line"><h2>Result</h2><small id="speed"></small></div><div id="art"></div><details id="details"><summary>Result rows · first 30</summary><div id="table"></div></details><button id="download">Download all rows ↓</button></section>
+<footer>SQLite · Read-only collection <span>Up to 5 works per request · 16 / 32 / 64 / 128 columns</span></footer>
+</main><dialog id="gallery"><div class="line"><h2>Collection</h2><button id="close" aria-label="Close">✕</button></div><input id="filter" placeholder="Search title, artist, movement or year" aria-label="Filter collection"><div id="grid"></div></dialog>
+<script src="/web/app.js"></script></body></html>
