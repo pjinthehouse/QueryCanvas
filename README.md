@@ -35,6 +35,15 @@ The first setup requires internet access. npm supplies a platform-specific uv ex
 4. Try “Delete all paintings”. The app refuses the request before issuing a preview.
 5. Open [API docs](http://127.0.0.1:8000/docs) to try the two-step POST endpoint.
 
+Supported Commands:
+- Output format — Pixel art, ASCII art.
+- Resolution — 16, 32, 64, 128.
+- Colour — Original, greyscale, inverted, eight colours.
+- Crop — Full, left, right, top, bottom.
+- Orientation — Original, horizontal, vertical.
+- Filters and statistics — Artist, movement, year, brightness, RGB.
+- Clickable example prompts that automatically populate the input box.
+
 ## Optional local Qwen model
 
 Quick mode uses rules. For the four model configurations, stop the server, review the [Qwen model terms](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF), and run the following once.
