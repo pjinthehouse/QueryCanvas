@@ -6,8 +6,6 @@ Explore 100 artworks with natural language, review the SQL, approve it and downl
 
 Open [Question-Answers-50.html](Question-Answers-50.html) to read the answers. The [filled CSV](eval/silver.csv) contains executable reference SQL and source information. Run `npm run evaluate -- check silver` after installing dependencies. See [SILVER.md](SILVER.md) for all assumptions, verification and results for all five systems. The course requires a separate human-labelled set.
 
-See [the submission audit](SUBMISSION.md) for what the ZIP demonstrates and what the team still needs to complete.
-
 ## Start here
 
 Use Node.js 22 or 24 with npm. Unzip the download, open the folder containing `package.json` in VS Code, and choose **Terminal → New Terminal**. Run these commands on macOS, Windows or Linux.
