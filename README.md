@@ -1,10 +1,4 @@
----
-title: QueryCanvas
-sdk: docker
-app_port: 7860
----
-
-# QueryCanvas · npm edition
+# QueryCanvas
 
 Explore 100 artworks with natural language, review the SQL, approve it and download the result.
 
