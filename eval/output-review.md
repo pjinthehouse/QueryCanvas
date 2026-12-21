@@ -1,6 +1,6 @@
 # Output review before scoring
 
-These notes document assistant inspection of the new npm-run outputs. They are separate from the team's manual reading and future gold review.
+These notes document assistant inspection of the new npm-run outputs. They are separate from the manual reading and future gold review.
 
 | Suite | Method and ID | Observation | Likely effect on scoring |
 |---|---|---|---|
