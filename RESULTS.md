@@ -1,6 +1,6 @@
 # QueryCanvas · evaluation results
 
-[Open all three interactive reports](QueryCanvas-Evaluation.html) · [Inspect the answers](Question-Answers-50.html) · [Check submission requirements](SUBMISSION.md)
+[Open all three interactive reports](QueryCanvas-Evaluation.html) · [Inspect the answers](Question-Answers-50.html) 
 
 ## 50 reference questions
 
