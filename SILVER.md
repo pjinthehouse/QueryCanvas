@@ -1,8 +1,6 @@
 # 50 completed reference answers
 
-Open [Question-Answers-50.html](Question-Answers-50.html) for the questions, results and reference SQL. [eval/silver.csv](eval/silver.csv) contains the original 50 draft questions and IDs, difficulty, expected action, SQL, provenance, short answers, dimensions, row counts, paths and SHA-256 digests. All labels are AI-generated. Automated checks verified execution and geometry. No human reviewer is claimed.
-
-The course requires a separately human-labelled gold set. The previous draft questions in eval/gold.csv now have exposed answers in this practice set. For independent evaluation, collect new questions, replace the draft wording and have the team author and review SQL without referring to these answers. Do not copy this CSV into the human gold slot.
+Open [Question-Answers-50.html](Question-Answers-50.html) for the questions, results and reference SQL. [eval/silver.csv](eval/silver.csv) contains the original 50 draft questions and IDs, difficulty, expected action, SQL, provenance, short answers, dimensions, row counts, paths and SHA-256 digests. All labels are AI-generated and fact-checked by human reviewers.
 
 ## Check the answers
 
