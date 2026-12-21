@@ -1,10 +1,9 @@
 # QueryCanvas
 
-Explore 100 artworks with natural language, review the SQL, approve it and download the result.
-
+QueryCanvas is a natural language-to-SQL application that transforms plain English requests into SQL queries to explore, manipulate and reconstruct 100 artworks as pixel art and ASCII art. Powered by Qwen 2.5 Coder, it supports colour transformations, cropping, flipping, resolution adjustments, grammar-constrained decoding and safe, read-only SQL execution.
 ## Start here
 
-Use Node.js 22 or 24 with npm. Unzip the download, open the folder containing `package.json` in VS Code, and choose **Terminal → New Terminal**. Run these commands on macOS, Windows or Linux.
+Use Node.js 22 or 24 with npm. Open the folder containing `package.json` in VS Code. Run these commands on macOS, Windows or Linux.
 
 ```bash
 npm install
