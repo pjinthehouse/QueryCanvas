@@ -32,13 +32,16 @@ Supported Commands:
 - Filters and statistics — Artist, movement, year, brightness, RGB.
 - Clickable example prompts that automatically populate the input box.
 
-## Optional local Qwen model
+## Local Qwen model
 
 Quick mode uses rules. For the four model configurations, stop the server, review the [Qwen model terms](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF), and run the following once.
 
 ```bash
-npm run model
-npm start
+python -m pip install llama-cpp-python==0.3.38 \
+  --only-binary=:all: \
+  --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+python download.py
+python run.py
 ```
 
 The first command installs the CPU binding and checks or downloads approximately 2.1 GB of weights. Refresh the browser and select **Qwen D** for few-shot prompting with grammar constraints. A compatible prebuilt wheel is required for this npm command. If one is unavailable for your hardware, Quick mode still works. See [manual setup](PYTHON.md) for a separate native build option.
