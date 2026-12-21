@@ -4,7 +4,7 @@
 
 ## 50 reference questions
 
-The primary comparison uses the 50 worked questions in [eval/silver.csv](eval/silver.csv). All five systems ran against the same SQLite snapshot, giving 250 decisions. The original 425 decisions are reported in a separate section below. The total is 675 decisions over 135 test prompts. Some prompts share subjects and intents. No human-labelled gold score is available.
+The primary comparison uses the 50 worked questions in [eval/silver.csv](eval/silver.csv). All five systems ran against the same SQLite snapshot, giving 250 decisions. The original 425 decisions are reported in a separate section below. The total is 675 decisions over 135 test prompts. Some prompts share subjects and intents.
 
 Quick mode is a rule-based parser. A is zero-shot, B adds four demonstrations, C constrains generation with a grammar and D combines demonstrations and grammar. Raw compilation tests whether SQLite can bind the intermediate SELECT. Valid requires successful execution of the expanded application query. Exact match (EX) compares all ordered result rows, including IDs, dimensions, and cell values.
 
